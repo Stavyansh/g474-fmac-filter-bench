@@ -2,6 +2,10 @@
 
 This project uses the **FMAC**, a small maths unit inside the STM32G474 chip, to filter a signal as it arrives, and then **proves it works without an oscilloscope**.
 
+![The filter working on the board: as the test tone rises, less of it gets through](docs/results/filter_working.gif)
+
+*Captured from the board. Orange is the signal going in, blue is what comes out of the filter. As the pitch rises past about 5 kHz, the filter removes it, and the measured dots follow the expected curve.*
+
 ## What is a filter?
 A filter keeps some frequencies and removes others, like the bass and treble knobs on a speaker. Doing it in software keeps the processor busy. The FMAC does the multiplying and adding itself.
 
@@ -26,9 +30,7 @@ The laptop has an exact copy of the chip's arithmetic, so "correct" means **iden
 | Can it learn an unknown system? (adaptive filter) | Yes, and 1.7 times faster with the FMAC than without |
 | How clean is the signal in and out? | About 9 bits of effective accuracy, DAC and ADC together |
 
-![Low-pass filter: measured points against the expected curve](docs/results/bench_2026-12-12/t3_lpf.png)
-
-*A low-pass filter measured on the board, against the curve it should follow.*
+Every number above comes from [the board run of 12 December](docs/results/bench_2026-12-12/results.md).
 
 ## Two bugs the tests caught
 - **The IIR filter was silently running as the wrong filter type.** It passed on the computer simulation and failed badly on the real chip. Fixed, and the failing run is [kept](docs/results/board/iir_fir_mode_bug/).
@@ -47,6 +49,8 @@ python3 test/run_tests.py --port /dev/ttyACM0   # about 10 minutes; also asks fo
 ```
 
 No board? `python3 test/run_tests.py --sim` runs the tests against a simulator.
+
+`python3 tools/animate.py --port /dev/ttyACM0` recaptures the signals and redraws the animation above.
 
 ## What is where
 | Folder | Contents |
