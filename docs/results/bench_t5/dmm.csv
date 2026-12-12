@@ -1,0 +1,8 @@
+# Multimeter readings typed in by the user, 2026-12-03. DAC2 on PA6 (D12), jumper to A0.
+# vref was measured on the 3V3 pin (AREF not found), 10 mV resolution, as are codes 3072 and 3840.
+vref,3.30
+256,0.205
+1024,0.821
+2048,1.642
+3072,2.46
+3840,3.07

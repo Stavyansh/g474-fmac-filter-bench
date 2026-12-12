@@ -1,0 +1,14 @@
+AHB2ENR 0x32001 GPIOA MODER 0xabfff7af
+ADC2 CR after cal 0x10000000 CALFACT 0x3b
+ADC2 ISR 0x1
+DAC2 CR 0x1 MCR 0x8000
+code  A0 via ADC1 (should be DAC2) | DAC1 PA4 open via ADC2 | DAC2 PA6 via ADC2
+   0      47.3      28.0      47.3   DOR2 0
+ 256     252.8     150.0     253.7   DOR2 256
+1024    1021.1     634.7    1022.0   DOR2 1024
+2048    2045.0    1407.7    2044.3   DOR2 2048
+3072    3069.7    2399.7    3071.3   DOR2 3072
+3840    3836.8    3382.7    3837.0   DOR2 3840
+4095    4073.6    3907.0    4073.0   DOR2 4095
+reset: ok
+alive 0

@@ -1,0 +1,5 @@
+# Versions this bench was run with (2026-11-28, Python 3.12.3)
+numpy==1.26.4
+scipy==1.11.4
+matplotlib==3.6.3
+pyserial==3.5

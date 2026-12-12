@@ -1,0 +1,121 @@
+{
+ "label": "BENCH-MEASURED",
+ "date": "2026-12-03T01:53:17",
+ "info": {
+  "fs": 50000,
+  "fclk": 170000000,
+  "block": 32,
+  "maxcap": 4096,
+  "maxtaps": 64,
+  "maxtone": 4096,
+  "maxbench": 1024,
+  "sim": 0,
+  "proto": 1
+ },
+ "results": {
+  "T5": true
+ },
+ "rows": [
+  {
+   "test": "T5",
+   "item": "loop: ADC code vs DAC code, gain error",
+   "value": "-0.142 %",
+   "limit": "report",
+   "passed": null
+  },
+  {
+   "test": "T5",
+   "item": "loop: offset",
+   "value": "+1.70 LSB",
+   "limit": "report",
+   "passed": null
+  },
+  {
+   "test": "T5",
+   "item": "loop: worst fit residual",
+   "value": "0.92 LSB",
+   "limit": "report",
+   "passed": null
+  },
+  {
+   "test": "T5",
+   "item": "VREF+ (multimeter, from docs/results/bench_t5/dmm.csv)",
+   "value": "3.3000 V",
+   "limit": "report",
+   "passed": null
+  },
+  {
+   "test": "T5",
+   "item": "DAC gain error",
+   "value": "-0.752 %",
+   "limit": "report",
+   "passed": null
+  },
+  {
+   "test": "T5",
+   "item": "DAC offset",
+   "value": "+2.48 LSB (+2.00 mV)",
+   "limit": "report",
+   "passed": null
+  },
+  {
+   "test": "T5",
+   "item": "DAC worst fit residual",
+   "value": "3.10 LSB",
+   "limit": "report",
+   "passed": null
+  },
+  {
+   "test": "T5",
+   "item": "ADC gain error",
+   "value": "+0.638 %",
+   "limit": "report",
+   "passed": null
+  },
+  {
+   "test": "T5",
+   "item": "ADC offset",
+   "value": "-0.78 LSB",
+   "limit": "report",
+   "passed": null
+  },
+  {
+   "test": "T5",
+   "item": "ADC worst fit residual",
+   "value": "3.92 LSB",
+   "limit": "report",
+   "passed": null
+  }
+ ],
+ "data": {
+  "T5": {
+   "codes": [
+    256,
+    1024,
+    2048,
+    3072,
+    3840
+   ],
+   "adc_mean": [
+    258.1435546875,
+    1023.711669921875,
+    2045.876953125,
+    3069.7197265625,
+    3836.529541015625
+   ],
+   "source": "multimeter, from docs/results/bench_t5/dmm.csv",
+   "vref": 3.3,
+   "volts": [
+    0.205,
+    0.821,
+    1.642,
+    2.46,
+    3.07
+   ],
+   "dac_gain_pct": -0.7515151515151808,
+   "dac_offset_lsb": 2.482424242424945,
+   "adc_gain_pct": 0.6382963136231545,
+   "adc_offset_lsb": -0.7849983728597295
+  }
+ }
+}

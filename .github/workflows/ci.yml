@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  bench-sim:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Model and analysis checks (no board)
+        run: python3 test/test_offline.py
+      - name: Build host simulator (-Werror)
+        run: make -C test/hostsim
+      - name: Bench against the host simulator
+        run: python3 test/run_tests.py --sim
+      - name: Upload simulator results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-results
+          path: docs/results/sim/

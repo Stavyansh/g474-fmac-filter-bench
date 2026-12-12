@@ -1,0 +1,5 @@
+
+=== g474-fmac-filter-bench (stage 1 self-test, then test bench) ===
+build Nov 28 2026 14:32:30, SYSCLK 170000000 Hz, PCLK1 170000000 Hz
+PASS: 508/508 FMAC outputs match ST reference (5 taps, clip on)
+READY fs=50000 Hz, block 32, default filter LPF. Send HELP.
